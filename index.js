@@ -164,7 +164,6 @@ function gtItem(labelText, valueText, className) {
 /* ---------- RENDER ---------- */
 function render(data) {
   if (data.title) {
-    tableTitle.textContent = data.title;
     document.title = data.title;
   }
   if (data.notice) noticeEl.textContent = data.notice;
