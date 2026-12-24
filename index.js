@@ -193,6 +193,7 @@ function render(data) {
       const hasDetail = hasDesc || hasImages || hasSubs;
       if (item.paid === false) unPaidTotal += item.amount;
       if (item.title.startsWith("قبض")) {
+        item.title = "🧾" + " " + item.title;
         billTotal += item.amount;
         if (item.title === "قبض برق") {
           powerBillData.push(item.amount);
@@ -202,8 +203,10 @@ function render(data) {
           gasBillData.push(item.amount);
         }
       } else if (item.title === "نظافت") {
+        item.title = "🧹" + " " + item.title;
         cleaningTotal += item.amount;
       } else {
+        item.title = "🔧" + " " + item.title;
         maintenanceTotal += item.amount;
       }
 
