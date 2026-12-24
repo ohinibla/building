@@ -192,14 +192,16 @@ function render(data) {
       const hasSubs = item.subs && item.subs.length > 0;
       const hasDetail = hasDesc || hasImages || hasSubs;
       if (item.paid === false) unPaidTotal += item.amount;
-      if (item.title.startsWith("قبض")) {
-        item.title = "🧾" + " " + item.title;
+      if (item.title.includes("قبض")) {
         billTotal += item.amount;
-        if (item.title === "قبض برق") {
+        if (item.title.includes("قبض برق")) {
+          item.title = "⚡" + " " + item.title;
           powerBillData.push(item.amount);
-        } else if (item.title === "قبض آب") {
+        } else if (item.title.includes("قبض آب")) {
+          item.title = "💧" + " " + item.title;
           waterBillData.push(item.amount);
         } else {
+          item.title = "🔥" + " " + item.title;
           gasBillData.push(item.amount);
         }
       } else if (item.title === "نظافت") {
