@@ -161,9 +161,12 @@ h1 {
 }
 
 .chart-wrapper {
-  max-width: 50%;
+  /* max-width: 50%; */
   gap: 50px;
   margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-items: center;
 }
 
 .table-wrap {
@@ -743,6 +746,11 @@ dialog.lightbox::backdrop {
   .section-header h1 {
     text-wrap: no-wrap;
     font-size: 0.8rem;
+  }
+  .chart-wrapper {
+    flex-direction: column;
+    max-width: 100%;
+    margin-top: 0.5rem;
   }
   table {
     font-size: 0.78rem;

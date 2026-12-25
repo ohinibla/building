@@ -11,6 +11,7 @@ const chartBtn = document.getElementById("chartBtn");
 const chartWrapperEl = document.getElementById("chartWrapper");
 const totalChartEl = document.getElementById("totalChart");
 const billsChartEl = document.getElementById("billsChart");
+const maintenanceChartEl = document.getElementById("maintenanceChart");
 const tabs = document.querySelectorAll(".section-header");
 
 const dialog = document.getElementById("expenseDialog");
@@ -179,12 +180,18 @@ function render(data) {
   const powerBillData = [];
   const waterBillData = [];
   const gasBillData = [];
+  const billData = [];
+  const maintenanceData = [];
+  const cleaningData = [];
 
   (data.months || []).forEach((month) => {
     const monthTotal = month.items.reduce((acc, it) => acc + it.amount, 0);
     grandTotal += monthTotal;
     const monthSpan = month.items.length;
     monthNames.push(month.name);
+    let monthMaintenanceTotal = 0;
+    let monthBillTotal = 0;
+    let monthCleaningTotal = 0;
     month.items.forEach((item, itemIndex) => {
       const hasDesc = item.desc && item.desc.trim().length > 0;
       const hasImages = item.images && item.images.length > 0;
@@ -193,6 +200,7 @@ function render(data) {
       if (item.paid === false) unPaidTotal += item.amount;
       if (item.title.includes("قبض")) {
         billTotal += item.amount;
+        monthBillTotal += item.amount;
         if (item.title.includes("قبض برق")) {
           item.title = "⚡" + " " + item.title;
           powerBillData.push(item.amount);
@@ -206,9 +214,11 @@ function render(data) {
       } else if (item.title === "نظافت") {
         item.title = "🧹" + " " + item.title;
         cleaningTotal += item.amount;
+        monthCleaningTotal += item.amount;
       } else {
         item.title = "🔧" + " " + item.title;
         maintenanceTotal += item.amount;
+        monthMaintenanceTotal += item.amount;
       }
 
       const tr = document.createElement("tr");
@@ -282,6 +292,10 @@ function render(data) {
 
       tbody.appendChild(tr);
     });
+
+    maintenanceData.push(monthMaintenanceTotal);
+    billData.push(monthBillTotal);
+    cleaningData.push(monthCleaningTotal);
 
     const subTr = document.createElement("tr");
     subTr.className = "subtotal";
@@ -402,6 +416,61 @@ function render(data) {
               family: "vazirmatn",
             },
           },
+        },
+      },
+    },
+  });
+
+  new Chart(maintenanceChartEl, {
+    type: "bar",
+    data: {
+      labels: monthNames,
+      datasets: [
+        {
+          label: "تعمیرات",
+          data: maintenanceData,
+        },
+        {
+          label: "قبض",
+          data: billData,
+        },
+        {
+          label: "نظافت",
+          data: cleaningData,
+        },
+      ],
+    },
+    options: {
+      plugins: {
+        legend: {
+          labels: { font: { family: "vazirmatn" } },
+        },
+        title: {
+          display: true,
+          text: "هزینه کرد ماهیانه",
+          font: {
+            family: "vazirmatn",
+          },
+        },
+      },
+      scales: {
+        x: {
+          stacked: true,
+          ticks: {
+            font: {
+              family: "vazirmatn",
+            },
+          },
+        },
+        y: {
+          ticks: {
+            callback: faNum,
+            font: {
+              family: "vazirmatn",
+            },
+          },
+          beginAtZero: true,
+          stacked: true,
         },
       },
     },
