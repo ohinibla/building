@@ -161,7 +161,7 @@ h1 {
 }
 
 .chart-wrapper {
-  /* max-width: 50%; */
+  max-width: 50%;
   gap: 50px;
   margin-top: 2rem;
   display: flex;

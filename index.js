@@ -525,6 +525,7 @@ chartBtn.addEventListener("click", () => {
   chartWrapperEl.style.display = "flex";
   tableEl.style.display = "none";
   tableTitle.style.textDecoration = "none";
+  setTimeout(() => (chartWrapperEl.style.margin = "auto"), 50);
 
   const totalChart = Chart.getChart("totalChart");
   if (totalChart) {
