@@ -197,26 +197,35 @@ function render(data) {
       const hasImages = item.images && item.images.length > 0;
       const hasSubs = item.subs && item.subs.length > 0;
       const hasDetail = hasDesc || hasImages || hasSubs;
+      let titleCat;
       if (item.paid === false) unPaidTotal += item.amount;
       if (item.title.includes("قبض")) {
         billTotal += item.amount;
         monthBillTotal += item.amount;
         if (item.title.includes("قبض برق")) {
-          item.title = "⚡" + " " + item.title;
+          // item.title = "⚡" + " " + item.title;
+          // titleCat = "⚡";
+          titleCat = "🧾";
           powerBillData.push(item.amount);
         } else if (item.title.includes("قبض آب")) {
-          item.title = "💧" + " " + item.title;
+          // item.title = "💧" + " " + item.title;
+          // titleCat = "💧";
+          titleCat = "🧾";
           waterBillData.push(item.amount);
         } else {
-          item.title = "🔥" + " " + item.title;
+          // item.title = "🔥" + " " + item.title;
+          // titleCat = "🔥";
+          titleCat = "🧾";
           gasBillData.push(item.amount);
         }
       } else if (item.title === "نظافت") {
-        item.title = "🧹" + " " + item.title;
+        // item.title = "🧹" + " " + item.title;
+        titleCat = "🧹";
         cleaningTotal += item.amount;
         monthCleaningTotal += item.amount;
       } else {
-        item.title = "🔧" + " " + item.title;
+        // item.title = "🔧" + " " + item.title;
+        titleCat = "🔧";
         maintenanceTotal += item.amount;
         monthMaintenanceTotal += item.amount;
       }
@@ -243,9 +252,13 @@ function render(data) {
       }
 
       const tdDate = document.createElement("td");
+      const tdTitleCat = document.createElement("td");
       tdDate.className = "date";
+      tdTitleCat.className = "category";
       tdDate.textContent = faDay(item.day);
+      tdTitleCat.textContent = titleCat;
       tr.appendChild(tdDate);
+      tr.appendChild(tdTitleCat);
 
       const tdCat = document.createElement("td");
       tdCat.className = "cat";
@@ -300,7 +313,7 @@ function render(data) {
     const subTr = document.createElement("tr");
     subTr.className = "subtotal";
     const tdLabel = document.createElement("td");
-    tdLabel.colSpan = 3;
+    tdLabel.colSpan = 4;
     tdLabel.textContent = "جمع " + month.name;
     const tdSum = document.createElement("td");
     tdSum.className = "total";
@@ -318,7 +331,7 @@ function render(data) {
   const grandTr = document.createElement("tr");
   grandTr.className = "grand-total";
   const grandTd = document.createElement("td");
-  grandTd.colSpan = 4;
+  grandTd.colSpan = 5;
   grandTd.className = "grand-td";
 
   const grandFlex = document.createElement("div");
@@ -429,14 +442,17 @@ function render(data) {
         {
           label: "تعمیرات",
           data: maintenanceData,
+          backgroundColor: "#FF7F0E"
         },
         {
           label: "قبض",
           data: billData,
+          backgroundColor: "#2CA02C"
         },
         {
           label: "نظافت",
           data: cleaningData,
+          backgroundColor: "#1F77B4"
         },
       ],
     },
@@ -480,7 +496,7 @@ function render(data) {
 /* ---------- ERROR STATE ---------- */
 function showError(msg) {
   tbody.innerHTML =
-    '<tr><td colspan="4" class="status-msg error">' + msg + "</td></tr>";
+    '<tr><td colspan="5" class="status-msg error">' + msg + "</td></tr>";
 }
 
 /* ---------- LOAD DATA ---------- */

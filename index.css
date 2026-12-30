@@ -255,6 +255,10 @@ td.date {
   font-size: 0.82rem;
 }
 
+td.category {
+  font-size: 1rem;
+}
+
 .cat-inner {
   display: flex;
   flex-direction: row;
@@ -781,10 +785,14 @@ dialog.lightbox::backdrop {
   }
   th:nth-child(3),
   td:nth-child(3) {
-    width: auto;
+    width: 12%;
   }
   th:nth-child(4),
   td:nth-child(4) {
+    width: auto;
+  }
+  th:nth-child(5),
+  td:nth-child(5) {
     width: 26%;
   }
 
