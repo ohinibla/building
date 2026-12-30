@@ -227,7 +227,7 @@
           "title": "قبض آب",
           "amount": 1064500,
           "desc": "",
-          "paid": false,
+          "paid": true,
           "images": [
             "invoices/ab-aban-1405"
           ],
@@ -238,7 +238,7 @@
           "title": "قبض برق",
           "amount": 448700,
           "desc": "",
-          "paid": false,
+          "paid": true,
           "images": [
             "invoices/bargh-aban-1405"
           ],
@@ -249,7 +249,7 @@
           "title": "تعمیر پمپ آب گرم",
           "amount": 10500000,
           "desc": "اجرت کار بابت تعویض واسط پمپ سیرکوله و تعویض کوپلینگ پمپ  و راه‌اندازی سیستم و تنظیم ترموستات و مشعل",
-          "paid": false,
+          "paid": true,
           "images": [
             "invoices/pump-aban-1405",
             "invoices/pump-aban-1405-2"
@@ -275,7 +275,7 @@
           "title": "قبض آب",
           "amount": 1527100,
           "desc": "",
-          "paid": false,
+          "paid": true,
           "images": [
             "invoices/ab-azar-1405"
           ],
@@ -286,7 +286,7 @@
           "title": "رفع ترکیدگی لوله آب",
           "amount": 9000000,
           "desc": "اجرت کار بابت تشخیص و رفع ترکیدگی لوله اصلی آب گرم همراه با کنده‌کاری و تعمیرات و وسایل مورد نیاز",
-          "paid": false,
+          "paid": true,
           "images": [
             "invoices/loole-azar-1405"
           ],
@@ -311,7 +311,7 @@
           "title": "بنایی محل ترکیدگی لوله",
           "amount": 6215000,
           "desc": "اجرت کار بابت تشخیص و رفع ترکیدگی لوله اصلی آب گرم همراه با کنده‌کاری و تعمیرات به همراه مصالح مورد نیاز",
-          "paid": false,
+          "paid": true,
           "images": [
             "invoices/banayi-azar-1405",
             "invoices/banayi-azar-1405-2",
