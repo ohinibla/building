@@ -169,6 +169,14 @@ h1 {
   justify-items: center;
 }
 
+#totalChart,
+#maintenanceChart,
+#billsChart {
+  border: 1px solid #d1d5db;
+  border-radius: 5px;
+  /* padding-block: 25px; */
+  }
+
 .table-wrap {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
