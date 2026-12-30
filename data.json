@@ -327,6 +327,26 @@
               "amount": 1715000
             }
           ]
+        },
+        {
+          "day": 4,
+          "title": "نظافت",
+          "amount": 2000000,
+          "desc": "",
+          "paid": false,
+          "images": [
+            "invoices/nezafat-day-1405"
+          ],
+          "subs": [
+            {
+              "title": "دستمزد",
+              "amount": 1700000
+            },
+            {
+              "title": "وسایل مورد نیاز",
+              "amount": 300000
+            }
+          ]
         }
       ]
     }
